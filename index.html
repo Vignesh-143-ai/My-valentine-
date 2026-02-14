@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Divya 💖</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(to top, #ffe6f0, #ffcce6, #ffd9e6);
+  position: relative;
+}
+
+/* Static Love Words */
+.love-words {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top:0;
+  left:0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 20px;
+  font-weight: bold;
+  z-index:1;
+  text-align: center;
+}
+
+/* Front Content */
+.content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-align: center;
+  text-shadow: 0 0 15px rgba(255,255,255,0.9);
+}
+
+h1 {
+  font-size: 42px;
+  margin-bottom:10px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 25px #ff2e88; }
+}
+
+p {
+  font-size: 22px;
+}
+
+/* Buttons */
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  font-size: 16px;
+  border-radius: 25px;
+  border: none;
+}
+
+#yes { background: #ff3366; color: white; }
+#no { background: gray; color: white; }
+#type { background: #ff85c1; color: white; }
+
+/* Input Box */
+#customInput {
+  margin-top:10px;
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 15px;
+  border: none;
+}
+
+/* Falling petals with sway */
+.petal {
+  position: absolute;
+  font-size: 20px;
+  color: #ffb6c1;
+  z-index:1;
+  user-select: none;
+  pointer-events: none;
+  animation: fall 8s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-5vh) translateX(0) rotate(0deg); opacity:0.8; }
+  25% { transform: translateY(25vh) translateX(10px) rotate(45deg); }
+  50% { transform: translateY(50vh) translateX(-10px) rotate(90deg); }
+  75% { transform: translateY(75vh) translateX(10px) rotate(135deg); }
+  100% { transform: translateY(110vh) translateX(0) rotate(180deg); opacity:0.8; }
+}
+
+/* Twinkling stars */
+.star {
+  position: absolute;
+  color: white;
+  font-size: 12px;
+  animation: twinkle 2s infinite alternate;
+  z-index:1;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+#emoji-display {
+  font-size: 28px;
+  margin-top: 10px;
+}
+
+#final-celebration {
+  font-size: 34px;
+  color: #ff3366;
+  animation: glowPulse 2s infinite alternate;
+  margin-top:20px;
+  text-shadow: 0 0 20px #fff;
+}
+
+@keyframes glowPulse {
+  from { text-shadow: 0 0 20px #ff85c1; }
+  to { text-shadow: 0 0 50px #ff3366; }
+}
+
+/* Roses */
+.rose {
+  position: absolute;
+  font-size: 25px;
+  color: #ff3366;
+  animation: rise 10s linear infinite;
+  z-index:0;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes rise {
+  0% { transform: translateY(110vh) rotate(0deg); opacity:0.7; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity:0.8; }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: #ff3366;
+  animation: confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0vh) rotate(0deg); opacity:1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+}
+
+/* Music Controls */
+#music-controls {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 3;
+}
+</style>
+</head>
+<body>
+
+<!-- Love Words -->
+<div class="love-words">
+  <span>my love</span>
+  <span>my bby</span>
+  <span>my wifeee</span>
+  <span>my world</span>
+  <span>my pookie</span>
+  <span>my panda</span>
+  <span>my lil bby</span>
+  <span>my divuu bby</span>
+</div>
+
+<!-- Main Content -->
+<div class="content">
+  <h1>Divya 💖</h1>
+  <p id="question"></p>
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 😢</button>
+  <button id="type">Type your answer ✍️</button>
+  <input type="text" id="customInput" placeholder="Type here..." style="display:none;">
+  <div id="emoji-display"></div>
+  <div id="final-celebration"></div>
+</div>
+
+<!-- Music -->
+<div id="music-controls">
+  <button onclick="toggleMusic()">Play / Pause 🎵</button>
+</div>
+
+<audio id="happy-music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+<audio id="sad-music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Questions
+const questions = [
+"Do you know how special you are to me? 🥺",
+"Do you smile when you see my name? 😊",
+"Can I be the reason for your happiness? 💕",
+"Will you go on cute little dates with me? 🌸",
+"Can I annoy you daily with love? 😜",
+"Will you share your chocolates with me? 🍫",
+"Can I hold your hand when you feel low? 🤝",
+"Will you let me care for you always? 💖",
+"Can we grow together slowly and beautifully? 🌹",
+"Do you like my silly jokes? 😆",
+"Will you be my partner in crime? 😏",
+"Can I text you all day without trouble? 🥰",
+"Do you want endless smiles together? 😍",
+"Can I make you blush with compliments? 🫣",
+"Will you be my favorite notification? 💌",
+"Do you want to create cute memories with me? 🌟",
+"Can I call you mine officially? 💘",
+"Will you let me surprise you sometimes? 🎁",
+"Do you want love notes from me daily? ✉️",
+"Finally… will you be my Valentine? 💖"
+];
+
+let current = 0;
+let sadCount = 0;
+
+const questionEl = document.getElementById("question");
+const emojisEl = document.getElementById("emoji-display");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const typeBtn = document.getElementById("type");
+const inputEl = document.getElementById("customInput");
+const finalEl = document.getElementById("final-celebration");
+const happyMusic = document.getElementById("happy-music");
+const sadMusic = document.getElementById("sad-music");
+
+questionEl.innerText = questions[current];
+
+// Music toggle
+function toggleMusic(){
+  if(happyMusic.paused && sadMusic.paused){
+    happyMusic.play();
+  } else {
+    happyMusic.pause();
+    sadMusic.pause();
+  }
+}
+
+// Yes Button
+yesBtn.onclick = function(){
+  sadCount = 0;
+  emojisEl.innerHTML = "😍💖🥳";
+  sadMusic.pause();
+  happyMusic.play();
+  current++;
+  if(current < questions.length){
+    questionEl.innerText = questions[current];
+    inputEl.style.display = "none";
+  } else {
+    triggerProposal();
+  }
+};
+
+// No Button
+noBtn.onclick = function(){
+  sadCount++;
+  happyMusic.pause();
+  sadMusic.play();
+
+  const sadEmojis = ["😢","🥺","💔","😭","😞"];
+  let display = "";
+  for(let i=0; i<Math.min(sadCount, sadEmojis.length); i++){
+    display += sadEmojis[i] + " ";
+  }
+  emojisEl.innerHTML = display;
+  questionEl.innerText = questions[current] + " 🥺 (Are you sure?)";
+};
+
+// Type Answer
+typeBtn.onclick = function(){
+  inputEl.style.display = "inline-block";
+  inputEl.focus();
+};
+
+inputEl.addEventListener("keypress", function(e){
+  if(e.key === "Enter" && inputEl.value.trim() !== ""){
+    let reply = inputEl.value.trim();
+    emojisEl.innerHTML = "🥰💖✨";
+    happyMusic.play();
+    questionEl.innerText = `You said: "${reply}" 💖`;
+    inputEl.value = "";
+    inputEl.style.display = "none";
+    current++;
+    if(current < questions.length){
+      setTimeout(()=>questionEl.innerText = questions[current],1500);
+    } else {
+      triggerProposal();
+    }
+  }
+});
+
+// Falling Petals
+setInterval(function(){
+  let petal = document.createElement("div");
+  petal.className = "petal";
+  petal.innerHTML = "🌸";
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.fontSize = (Math.random() * 25 + 15) + "px";
+  document.body.appendChild(petal);
+  setTimeout(()=>petal.remove(),8000);
+},400);
+
+// Twinkling Stars
+setInterval(function(){
+  let star = document.createElement("div");
+  star.className = "star";
+  star.innerHTML = "✨";
+  star.style.left = Math.random()*100 + "vw";
+  star.style.top = Math.random()*100 + "vh";
+  document.body.appendChild(star);
+  setTimeout(()=>star.remove(),2000);
+},500);
+
+// Proposal Function
+function triggerProposal(){
+  questionEl.innerText = "";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+  typeBtn.style.display = "none";
+  inputEl.style.display = "none";
+
+  finalEl.innerHTML = 'I loveeee u a lot, my Divuuu bby 😘💞💎';
+
+  // Roses background
+  setInterval(function(){
+    let rose = document.createElement("div");
+    rose.className = "rose";
+    rose.innerHTML = "🌹";
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.fontSize = (Math.random()*25+20) + "px";
+    document.body.appendChild(rose);
+    setTimeout(()=>rose.remove(),12000);
+  },300);
+
+  // Confetti
+  setInterval(function(){
+    let confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random()*100 + "vw";
+    confetti.style.backgroundColor = ["#ff3366","#ff85c1","#ffe6f0","#ffd9e6"][Math.floor(Math.random()*4)];
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(),4000);
+  },200);
+}
+</script>
+</body>
+</html>
